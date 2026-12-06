@@ -31,18 +31,18 @@ the native benchmarks of its own target.
 
 | Goal | Command | Time |
 |---|---|---:|
-| Build every target and run all the tests | `./gradlew build` | 13 min |
+| Build every target and run all the tests | `./gradlew build` | 12 min |
 | JVM tests, Lincheck included | `./gradlew :koncurrent:jvmTest` | 12 min |
 | Android tests on the host | `./gradlew :koncurrent:testAndroidHostTest` | 1 min |
 | Native tests on macOS | `./gradlew :koncurrent:macosArm64Test` | 2 min |
 | Native tests on Linux | `./gradlew :koncurrent:linuxX64Test` | |
 | Native tests on Windows | `./gradlew :koncurrent:mingwX64Test` | |
-| JS and Wasm tests | `./gradlew :koncurrent:jsNodeTest :koncurrent:wasmJsNodeTest :koncurrent:wasmWasiNodeTest` | 5 s |
+| JS and Wasm tests | `./gradlew :koncurrent:jsNodeTest :koncurrent:wasmJsNodeTest :koncurrent:wasmWasiTest` | 5 s |
 | API reference, in `docs/api/<version>` | `./gradlew :dokkaGenerate` | 10 s |
 | Publish to the local Maven repository | `./gradlew publishToMavenLocal` | 10 s after a build |
 
 The times are those of an Apple M-series laptop. The Gradle daemon gets 8 GB, because the build
-compiles about twenty native targets at once.
+compiles sixteen native targets at once.
 
 ## Layout
 
@@ -111,7 +111,8 @@ with `./gradlew kotlinUpgradeYarnLock kotlinWasmUpgradeYarnLock` and commit it.
 
 The version is `koncurrent` in `gradle/libs.versions.toml`.
 
-A release is a tag made of that version, like `0.1.0`. Pushing the tag runs two workflows:
+A release is a tag made of that version, like `0.1.0` or `1.0.0-rc1`. Pushing the tag runs two
+workflows:
 
 - `Publish to Maven Central` builds every target on macOS, signs the artifacts and releases
   them.
@@ -136,10 +137,10 @@ project resolves the library from the local repository.
 | Native map, lock, queue and sorted map benchmarks | `./gradlew :koncurrent:nativeBenchmark` | 22 min |
 
 The benchmarks are compiled apart, in `benchmark` compilations of the `jvm` target and of the
-native target of the machine: `macosArm64`, `macosX64`, `linuxX64` or `mingwX64`. They are
-never published. They see the internal declarations of the library, as its tests do, which is
-how the JVM benchmarks measure the ports. Stately is a dependency of the benchmarks only. The
-end of `koncurrent/build.gradle.kts` sets all of this up.
+native target of the machine: `macosArm64`, `linuxX64` or `mingwX64`. They are never published.
+They see the internal declarations of the library, as its tests do, which is how the JVM
+benchmarks measure the ports. Stately is a dependency of the benchmarks only. The end of
+`koncurrent/build.gradle.kts` sets all of this up.
 
 Their sources are in `commonBenchmark`, `jvmBenchmark` and `nativeBenchmark`. The pthread
 mutex that the locks are compared with is in `unixBenchmark` and in `mingwBenchmark`, since its

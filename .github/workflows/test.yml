@@ -65,7 +65,7 @@ jobs:
           cache-read-only: true
       - name: Run the JVM, Android, JS, Wasm and Linux native tests
         run: |
-          ./gradlew jvmTest testAndroidHostTest jsNodeTest wasmJsNodeTest wasmWasiNodeTest \
+          ./gradlew jvmTest testAndroidHostTest jsNodeTest wasmJsNodeTest wasmWasiTest \
             linuxX64Test
 
   test-macos:

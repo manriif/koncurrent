@@ -4,12 +4,12 @@
 
 # Koncurrent
 
-![Stability](https://img.shields.io/badge/stability-experimental-orange.svg)
+![Stability](https://img.shields.io/badge/stability-release%20candidate-yellowgreen.svg)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![API](https://img.shields.io/badge/API-dokka-green)][koncurrent_docs]
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.manriif.koncurrent/koncurrent?label=Maven%20Central&logo=apache-maven&color=teal)](https://central.sonatype.com/artifact/io.github.manriif.koncurrent/koncurrent)
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-purple.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-purple.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 
 ![platform-jvm](https://img.shields.io/badge/platform-jvm-DB413D.svg?style=flat)
 ![platform-android](https://img.shields.io/badge/platform-android-6EDB8D.svg?style=flat)
@@ -126,7 +126,8 @@ threads.
 
 ## Requirements
 
-- Kotlin 2.4.21 or later.
+- Kotlin 2.5.0 or later. A project that only targets the JVM or Android can stay on Kotlin
+  2.4.
 - Java 17 or later, on the JVM.
 - API 21 or later, on Android.
 
@@ -513,7 +514,8 @@ Code that does not wait reads the flag itself, with `currentThread().isInterrupt
 
 ## Project state
 
-Koncurrent is experimental. Its API may change before version 1.0.
+This is a release candidate of version 1.0. Its API is final, unless a defect is found in it
+before the release.
 
 The tests run on [GitHub Actions](https://github.com/manriif/koncurrent/actions/workflows/test.yml)
 for every pull request, on Linux, Windows and macOS. [Testing](docs/testing.md) tells what runs

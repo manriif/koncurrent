@@ -1,7 +1,7 @@
 [versions]
 
 # Project version
-koncurrent = "0.0.1"
+koncurrent = "1.0.0-rc1"
 
 # Android
 android-gradlePlugin = "9.3.0"
@@ -13,7 +13,7 @@ jvm-toolchain = "17"
 jvm-toolchain-benchmark = "25"
 
 # Libs
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlinx-benchmark = "0.5.0"
 lincheck = "3.7"
 stately = "2.1.0"
