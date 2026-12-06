@@ -5,7 +5,7 @@ tests.
 
 ## Results
 
-A complete `./gradlew build` passes on a Mac with an ARM processor. It compiles the 25 targets,
+A complete `./gradlew build` passes on a Mac with an ARM processor. It compiles the 21 targets,
 checks the public API against its record and runs the tests of the targets that the machine can run.
 
 | Target | Tests |
@@ -13,7 +13,8 @@ checks the public API against its record and runs the tests of the targets that 
 | `jvm`, on JDK 17 | 1 156 |
 | `android`, on the host | 1 189 |
 | `macosArm64`, `iosSimulatorArm64`, `tvosSimulatorArm64`, `watchosSimulatorArm64` | 1 113 each |
-| `js`, `wasmJs`, `wasmWasi`, on Node.js | 493 each |
+| `js` and `wasmJs`, on Node.js | 493 each |
+| `wasmWasi`, in wasmtime | 493 |
 
 The Android tests run on the host, where the API level reads 0. So they cover the ports that back
 the map and the stamped lock below API 24, and the suites named `Platform` cover the platform
@@ -199,9 +200,10 @@ window is a few instructions wide. Programs written for the purpose showed those
   under the write lock, and six threads read them optimistically. [Design](design.md#the-two-fences)
   tells what it showed.
 - **The reads of the sorted table without the lock.** Half of the keys stay in the map, each mapped
-  to itself. Up to four threads add and remove the keys between them, while the others look for the
-  keys that stay, for their neighbours and for the value of each. On maps of 2 000 and of 100 000
-  keys it made 280 million reads, of which none missed a key or found a wrong entry.
+  to itself. Two threads add and remove the keys between them, while six others look for the keys
+  that stay, for their neighbours and for the value of each. On maps of 2 000 and of 100 000 keys
+  it made 142 million reads during 155 million changes, of which none missed a key or found a
+  wrong entry.
 - **The signal that links a node which gave up.** That race is the third rule of
   [Leaving the queue](design.md#leaving-the-queue). It was run on purpose in a copy of the library,
   with two pauses that open its window: a thread waits with a time limit of 50 microseconds and
@@ -210,6 +212,7 @@ window is a few instructions wide. Programs written for the purpose showed those
 
 ## Repeated runs
 
-A failure that shows once in many runs passes a single build. So the suites with threads were also
-run in loops before the release, 12 times in a row on `macosArm64` and 4 to 8 times on the JVM. That
-is about 20 000 test runs on native and 5 000 on the JVM, without a failure or a hang.
+A failure that shows once in many runs passes a single build. So the tests were also run in loops
+before the release: the whole native suite 12 times in a row on `macosArm64`, about 13 000 test
+runs, and the suites with threads 3 times on the JVM, about 3 000 test runs. None failed and none
+hung.

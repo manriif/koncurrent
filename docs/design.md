@@ -388,8 +388,8 @@ neither the processor nor the compiler moves that way.
   atomic comes after the update, and the writes that follow come after that read. So a writer reads
   the state again, and returns what it read as its stamp.
 
-Without the first fence, an optimized program on an Apple M5 validated reads of data that was half
-written in every run of five seconds, between 39 and 7 073 of them. With it, none in any run.
+Without the first fence, an optimized program on an Apple M5 validated thousands of reads of data
+that was half written in every run of five seconds. With it, none in any run.
 Removing the second fence showed nothing on that processor. It stays, since the architecture allows
 what it prevents, and it costs one read.
 

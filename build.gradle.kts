@@ -24,7 +24,7 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform) apply false
     alias(konventionsLibs.plugins.common) apply false
     alias(konventionsLibs.plugins.kmp) apply false
-    alias(konventionsLibs.plugins.dokka)
+    alias(konventionsLibs.plugins.root)
 }
 
 local {
